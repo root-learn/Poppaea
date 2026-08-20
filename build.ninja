@@ -1,0 +1,43 @@
+cxx = cl.exe
+link_cxx = link.exe
+cflags = /nologo /EHsc /W0
+ldflag = /SUBSYSTEM:WINDOWS
+
+rule compile
+    command = $cxx $cflags /c $in /Fo$out
+    #description = compile $in
+
+rule link
+    command = $link_cxx $in $ldflags gdi32.lib opengl32.lib glu32.lib user32.lib kernel32.lib /OUT:$out
+    #description = linking $out
+
+rule run_app
+    command = Poppaea.exe
+    description = execute gui app
+
+build build/main.obj: compile main.cpp
+build build/App.obj: compile src/Core/App.cpp
+build build/Window.obj: compile src/Core/Window.cpp
+build build/Input.obj: compile src/Core/Input.cpp
+build build/Event.obj: compile src/Core/Event.cpp
+build build/Text.obj: compile src/Core/graphics/Text.cpp
+build build/Texture.obj: compile src/Core/graphics/Texture.cpp
+build build/Object.obj: compile src/Object.cpp
+build build/Camera.obj: compile src/Core/graphics/Camera.cpp
+build build/WindowsManager.obj: compile src/Core/WindowsManager.cpp
+
+build Poppaea.exe: link $
+    build/main.obj $
+    build/App.obj $
+    build/Window.obj $
+    build/Input.obj $
+    build/Event.obj $
+    build/Text.obj $
+    build/Texture.obj $
+    build/Object.obj $
+    build/Camera.obj $
+    build/WindowsManager.obj
+
+default Poppaea.exe
+
+build run_app: run_app | Poppaea.exe
